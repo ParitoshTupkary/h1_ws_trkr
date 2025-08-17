@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Update Machine</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script>
+function toggleDuration() {
+    var s=document.getElementById("status").value;
+    document.getElementById("durationDiv").style.display=(s=="Running")?"block":"none";
+}
+</script>
+</head>
+<body>
+<h1>Update {{ machine_id }}</h1>
+<form method="POST">
+<label>Room Number:</label>
+<input type="text" name="room_no" placeholder="Enter your room number" required>
+<label>Status:</label>
+<select name="status" id="status" onchange="toggleDuration()" required>
+<option value="Idle">Idle</option>
+<option value="Running">Running</option>
+<option value="Finished">Finished</option>
+</select>
+<div id="durationDiv" style="display:none;">
+<label>Duration (minutes):</label>
+<input type="number" name="duration" min="1">
+</div>
+<button type="submit">Update</button>
+</form>
+<a href="{{ url_for('index') }}">Back</a>
+</body>
+</html>

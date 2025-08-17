@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Scan Machine QR</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+<style>
+body { font-family: Arial, sans-serif; text-align: center; padding: 10px; }
+#reader { width: 100%; max-width: 400px; margin: auto; }
+button { padding: 10px 20px; font-size: 1em; margin-top: 10px; }
+</style>
+</head>
+<body>
+<h1>Scan Washing Machine QR</h1>
+<div id="reader"></div>
+<button onclick="startScanner()">Start Scanner</button>
+<script>
+function startScanner() {
+    const html5QrCode = new Html5Qrcode("reader");
+    Html5Qrcode.getCameras().then(cameras => {
+        if (cameras && cameras.length) {
+            html5QrCode.start(
+                cameras[0].id,
+                { fps: 10, qrbox: 250 },
+                qrCodeMessage => { window.location.href = "/update/" + qrCodeMessage; },
+                errorMessage => {}
+            ).catch(err => console.error(err));
+        }
+    }).catch(err => console.error(err));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Washing Machine Tracker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script>
+function fetchStatus() {
+    fetch("/status")
+    .then(r => r.json())
+    .then(data => {
+        for (const id in data) {
+            const statusCell = document.getElementById(id+"_status");
+            const timeCell = document.getElementById(id+"_time");
+            const button = document.getElementById(id+"_button");
+            const m = data[id];
+
+            if (statusCell.innerText !== m.status) {
+                statusCell.classList.add("flash");
+                setTimeout(()=>statusCell.classList.remove("flash"), 3000);
+            }
+            statusCell.innerText = m.status;
+            statusCell.className = m.status;
+
+            if (m.remaining !== null) {
+                const mins = Math.floor(m.remaining/60);
+                const secs = m.remaining % 60;
+                timeCell.innerText = mins+":"+(secs<10?"0":"")+secs;
+            } else { timeCell.innerText = "N/A"; }
+
+            if (m.status === "Running") {
+                button.disabled = true;
+                button.innerText = "Update Locked";
+            } else {
+                button.disabled = false;
+                button.innerText = "Update";
+            }
+        }
+    }).catch(err=>console.error(err));
+}
+setInterval(fetchStatus, 2000);
+window.onload = fetchStatus;
+</script>
+</head>
+<body>
+<h1>Washing Machine Tracker</h1>
+<a class="button" href="{{ url_for('scan') }}">📷 Scan QR to Update</a>
+<table>
+<tr>
+<th>Machine</th>
+<th>Status</th>
+<th>ETA</th>
+<th>Update</th>
+</tr>
+{% for id, info in machines.items() %}
+<tr>
+<td>{{ id }}</td>
+<td id="{{ id }}_status" class="{{ info.status }}">{{ info.status }}</td>
+<td id="{{ id }}_time">
+{% if info.status=="Running" %}{{ (info.end_time - now).seconds // 60 }}:{{ '%02d'%((info.end_time - now).seconds%60) }}{% else %}N/A{% endif %}
+</td>
+<td><button id="{{ id }}_button" class="button">{% if info.status=="Running" %}Update Locked{% else %}Update{% endif %}</button></td>
+</tr>
+{% endfor %}
+</table>
+</body>
+</html>
