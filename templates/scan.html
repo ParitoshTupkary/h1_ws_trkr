@@ -6,13 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
-<style>
-h1 { font-size:1.6em; margin-bottom:15px; color:#333; }
-#reader { width:100%; max-width:400px; margin:15px auto; border-radius:10px; overflow:hidden; box-shadow:0 4px 10px rgba(0,0,0,0.1); }
-button { padding:12px 20px; font-size:1em; margin-top:10px; border-radius:8px; background:#007BFF; color:white; border:none; cursor:pointer; }
-button:hover { background:#0056b3; }
-p { font-size:1em; margin-top:5px; }
-</style>
 </head>
 <body>
 <h1>Scan Washing Machine QR</h1>
@@ -21,30 +14,23 @@ p { font-size:1em; margin-top:5px; }
 <button onclick="startScanner()">Start Camera / Scan QR</button>
 
 <script>
-function startScanner() {
-    const html5QrCode = new Html5Qrcode("reader");
-
-    Html5Qrcode.getCameras().then(cameras => {
+function startScanner(){
+    const html5QrCode=new Html5Qrcode("reader");
+    Html5Qrcode.getCameras().then(cameras=>{
         if(cameras && cameras.length){
-            let cameraId = cameras[0].id;
+            let cameraId=cameras[0].id;
             for(let cam of cameras){
-                if(cam.label.toLowerCase().includes("back") || cam.label.toLowerCase().includes("rear")){
-                    cameraId = cam.id;
-                    break;
-                }
+                if(cam.label.toLowerCase().includes("back") || cam.label.toLowerCase().includes("rear")){cameraId=cam.id; break;}
             }
-
-            html5QrCode.start(
-                cameraId,
-                { fps: 10, qrbox: 250 },
-                qrCodeMessage => {
+            html5QrCode.start(cameraId,{fps:10, qrbox:250},
+                qrCodeMessage=>{
                     html5QrCode.stop();
-                    window.location.href = "/update/" + qrCodeMessage;
+                    window.location.href="/update/"+qrCodeMessage;
                 },
-                errorMessage => {}
-            ).catch(err => console.error("Unable to start scanning.", err));
+                errorMessage=>{}
+            ).catch(err=>console.error("Unable to start scanning.",err));
         }
-    }).catch(err => console.error("Camera not found.", err));
+    }).catch(err=>console.error("Camera not found.",err));
 }
 </script>
 </body>

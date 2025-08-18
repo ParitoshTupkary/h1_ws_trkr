@@ -1,22 +1,20 @@
-body { font-family:'Segoe UI', sans-serif; background:#f0f4f8; margin:0; padding:10px; text-align:center; color:#333; }
-h1 { font-size:1.8em; margin-bottom:15px; }
-.button, button { display:block; width:80%; max-width:300px; margin:15px auto; padding:12px; font-size:1.2em; border-radius:8px; color:white; background:#007BFF; border:none; cursor:pointer; transition:0.3s; }
-.button:hover, button:hover { background:#0056b3; }
-.button:disabled, button:disabled { background:#999; cursor:not-allowed; }
-table { width:100%; max-width:600px; margin:auto; border-collapse:collapse; background:#fff; border-radius:10px; overflow:hidden; box-shadow:0 4px 10px rgba(0,0,0,0.1); }
-th, td { padding:12px; text-align:center; border-bottom:1px solid #eee; font-size:1em; }
-th { background:#007BFF; color:white; font-weight:600; }
-.Idle { background:#d3d3d3; font-weight:600; }
-.Running { background:#90ee90; font-weight:600; }
-.Finished { background:#f08080; font-weight:600; }
-.flash { animation: flashAnim 1s infinite; }
-@keyframes flashAnim { 0% { opacity:1; } 50% { opacity:0.3; } 100% { opacity:1; } }
-form { max-width:400px; margin:auto; background:#fff; padding:15px; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.1); }
-input, select { width:100%; padding:12px; margin:8px 0; border-radius:6px; border:1px solid #ccc; box-sizing:border-box; }
-a { display:block; margin-top:10px; color:#007BFF; text-decoration:none; }
-a:hover { text-decoration:underline; }
-#reader { width:100%; max-width:400px; margin:15px auto; border-radius:10px; overflow:hidden; box-shadow:0 4px 10px rgba(0,0,0,0.1); }
-/* PROGRESS BAR */
-.progress-bar { width:100%; height:20px; background:#ddd; border-radius:10px; overflow:hidden; margin:5px auto; }
-.progress-bar .fill { width:0%; height:100%; background:#007BFF; transition: width 1s linear; }
-@media(max-width:400px){ th, td { padding:10px; font-size:0.9em; } .button, button { padding:10px; font-size:1em; } }
+body{font-family:'Segoe UI',sans-serif;background:#2b2e33;margin:0;padding:10px;text-align:center;color:#333;}
+h1{font-size:1.8em;margin-bottom:15px;}
+.button,button{display:block;width:80%;max-width:300px;margin:15px auto;padding:12px;font-size:1.2em;border-radius:8px;color:white;background:#007BFF;border:none;cursor:pointer;transition:0.3s;}
+.button:hover,button:hover{background:#0056b3;}
+.button:disabled,button:disabled{background:#999;cursor:not-allowed;}
+table{width:100%;max-width:600px;margin:auto;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 4px 10px rgba(0,0,0,0.1);}
+th,td{padding:12px;text-align:center;border-bottom:1px solid #eee;font-size:1em;}
+th{background:#007BFF;color:white;font-weight:600;}
+.Idle{background:#d3d3d3;font-weight:600;}
+.Running{background:#90ee90;font-weight:600;}
+.flash{animation:flashAnim 1s infinite;}
+@keyframes flashAnim{0%{opacity:1;}50%{opacity:0.3;}100%{opacity:1;}}
+form{max-width:400px;margin:auto;background:#fff;padding:15px;border-radius:10px;box-shadow:0 4px 10px rgba(0,0,0,0.1);}
+input,select{width:100%;padding:12px;margin:8px 0;border-radius:6px;border:1px solid #ccc;box-sizing:border-box;}
+a{display:block;margin-top:10px;color:#007BFF;text-decoration:none;}
+a:hover{text-decoration:underline;}
+#reader{width:100%;max-width:400px;margin:15px auto;border-radius:10px;overflow:hidden;box-shadow:0 4px 10px rgba(0,0,0,0.1);}
+.progress-bar{width:100%;height:20px;background:#ddd;border-radius:10px;overflow:hidden;margin:5px auto;}
+.progress-bar .fill{width:0%;height:100%;background:#007BFF;transition:width 1s linear;}
+@media(max-width:400px){th,td{padding:10px;font-size:0.9em;}.button,button{padding:10px;font-size:1em;}}
