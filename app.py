@@ -68,10 +68,13 @@ def status():
     data = {}
     now = datetime.now()
     for id, m in machines.items():
-        if m["status"]=="Running" and m["end_time"]:
-            remaining = max(int((m["end_time"]-now).total_seconds()),0)
-        else:
-            remaining = None
+        # Auto-update status if timer expired
+        if m["status"]=="Running" and m["end_time"] and m["end_time"] <= now:
+            m["status"] = "Idle"
+            m["end_time"] = None
+            m["duration"] = 0
+
+        remaining = int((m["end_time"]-now).total_seconds()) if m["status"]=="Running" and m["end_time"] else None
         data[id] = {
             "status": m["status"],
             "remaining": remaining,

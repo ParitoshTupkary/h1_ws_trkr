@@ -1,4 +1,4 @@
-body{font-family:'Segoe UI',sans-serif;background:#2b2e33;margin:0;padding:10px;text-align:center;color:#333;}
+body{font-family:'Segoe UI',sans-serif;background:#f0f4f8;margin:0;padding:10px;text-align:center;color:#333;}
 h1{font-size:1.8em;margin-bottom:15px;}
 .button,button{display:block;width:80%;max-width:300px;margin:15px auto;padding:12px;font-size:1.2em;border-radius:8px;color:white;background:#007BFF;border:none;cursor:pointer;transition:0.3s;}
 .button:hover,button:hover{background:#0056b3;}
